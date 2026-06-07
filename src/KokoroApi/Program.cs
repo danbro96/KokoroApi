@@ -21,6 +21,9 @@ builder.Services.AddSingleton<KokoroSynthesizer>();
 builder.Services.AddSingleton<IKokoroSynthesizer>(sp => sp.GetRequiredService<KokoroSynthesizer>());
 builder.Services.AddHostedService(sp => sp.GetRequiredService<KokoroSynthesizer>());
 
+// Liveness (/livez) + readiness (/readyz, reports model-loaded) probes.
+builder.Services.AddAppHealthChecks();
+
 builder.Services.AddScoped<SynthesisHandler>();
 
 builder.Services.AddOpenApi("v1", options =>
@@ -154,7 +157,7 @@ app.MapGet("/", () => TypedResults.Redirect("/demo/"))
    .ExcludeFromDescription()
    .AllowAnonymous();
 
-app.MapHealthEndpoint();
+app.MapAppHealthChecks(app.Environment);
 app.MapOptionsEndpoint().RequireAuthorization();
 app.MapSynthesize().RequireAuthorization();
 app.MapStream().RequireAuthorization();

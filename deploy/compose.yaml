@@ -19,11 +19,13 @@ services:
     volumes:
       - /mnt/tank2/appdata/kokoro_api:/app/cache
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/healthz || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/readyz || exit 1"]
       interval: 60s
       timeout: 5s
       retries: 5
-      start_period: 90s
+      # /readyz only passes once the Kokoro model has loaded (first run downloads ~320 MB),
+      # so allow a generous warmup before the container is judged unhealthy.
+      start_period: 180s
     restart: unless-stopped
     networks:
       - default

@@ -25,6 +25,10 @@ public sealed class KokoroSynthesizer : IKokoroSynthesizer, IHostedService, IAsy
         _opts = opts.Value;
     }
 
+    // Set once the load task assigns _tts (before _readyTcs completes). A reference read is
+    // atomic, so the /readyz probe can poll this without awaiting the load.
+    public bool IsReady => _tts is not null;
+
     public Task StartAsync(CancellationToken ct)
     {
         _ = Task.Run(

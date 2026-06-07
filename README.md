@@ -56,7 +56,7 @@ API keys live in `Auth:ApiKeys`. In production, override via env:
 Auth__ApiKeys__0__Key=$(openssl rand -hex 32)
 Auth__ApiKeys__0__Name=prod
 ```
-Both endpoints require auth; `/healthz` does not.
+Both endpoints require auth; the `/livez` and `/readyz` probes do not.
 
 Rate limit is a token bucket of `RateLimit:RequestsPerMinute` (default 60) **partitioned by API-key name** (or remote IP for unauthenticated calls).
 
