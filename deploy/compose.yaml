@@ -1,3 +1,6 @@
+# Reference Compose for KokoroApi. Every host, port, and value below is an overridable
+# ${VAR:-default} sample from the maintainer's deployment — override them for your environment.
+# Values marked :?required must be set.
 services:
   kokoro-api:
     image: danbro96/kokoro-api:${IMAGE_TAG:-latest}
