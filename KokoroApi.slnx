@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/KokoroApi/KokoroApi.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KokoroApi.UnitTests/KokoroApi.UnitTests.csproj" />
+  </Folder>
 </Solution>
