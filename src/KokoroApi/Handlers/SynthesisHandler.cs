@@ -10,16 +10,13 @@ public sealed class SynthesisHandler
 {
     private readonly IKokoroSynthesizer _synth;
     private readonly KokoroOptions _opts;
-    private readonly ILogger<SynthesisHandler> _log;
 
     public SynthesisHandler(
         IKokoroSynthesizer synth,
-        IOptions<KokoroOptions> opts,
-        ILogger<SynthesisHandler> log)
+        IOptions<KokoroOptions> opts)
     {
         _synth = synth;
         _opts = opts.Value;
-        _log = log;
     }
 
     public async Task<Results<Ok<OptionsResponse>, ProblemHttpResult>>

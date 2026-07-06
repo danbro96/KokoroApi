@@ -10,7 +10,6 @@ internal sealed class StreamSession
 {
     private readonly WebSocket _ws;
     private readonly IKokoroSynthesizer _synth;
-    private readonly KokoroOptions _opts;
     private readonly ILogger _log;
     private readonly TextSegmenter _segmenter;
     private readonly Channel<OutboundMessage> _outbox = Channel.CreateUnbounded<OutboundMessage>(
@@ -28,7 +27,6 @@ internal sealed class StreamSession
     {
         _ws = ws;
         _synth = synth;
-        _opts = opts;
         _log = log;
         _segmenter = new TextSegmenter(opts.MinSegmentChars, opts.MaxBufferChars);
         _voice = opts.DefaultVoice;
