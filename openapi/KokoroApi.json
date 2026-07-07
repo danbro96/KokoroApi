@@ -1,0 +1,363 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "KokoroApi",
+    "description": "Self-hosted streaming text-to-speech API powered by Kokoro 82M (KokoroSharp). REST endpoints for discrete synthesis and a WebSocket stream at `/tts/stream`. Authenticate by sending your key in the `X-API-Key` header.",
+    "version": "v1"
+  },
+  "paths": {
+    "/options": {
+      "get": {
+        "tags": [
+          "Meta"
+        ],
+        "summary": "Server capabilities and runtime defaults.",
+        "description": "Returns the configured default voice, the speed bounds, the max text length the\n`/tts` endpoint accepts, and the catalogue of voices supported by the loaded\nKokoro model. 503 while the model is still downloading on first start.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptionsResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKey": [ ]
+          }
+        ]
+      }
+    },
+    "/tts": {
+      "post": {
+        "tags": [
+          "Synthesis"
+        ],
+        "summary": "Discrete text-to-speech synthesis.",
+        "description": "Body: `{ \"text\": \"...\", \"voice\"?: \"<voice-id>\", \"speed\"?: 0.5..2.0 }`.\nReturns `audio/wav` (PCM 24 kHz mono 16-bit). Validation errors come back as\nRFC 7807 ProblemDetails with status 400.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SynthesizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": [ ]
+          }
+        ]
+      }
+    },
+    "/tts/stream": {
+      "get": {
+        "tags": [
+          "Stream"
+        ],
+        "summary": "WebSocket: bidirectional TTS stream.",
+        "description": "Open with `wss://host/tts/stream?api_key=<key>` (or send `X-API-Key` on the upgrade).\n\nClient → server (text frames, JSON):\n  `{type:\"config\", voice?, speed?}`  — once, optional\n  `{type:\"text\",   delta}`           — append to per-connection buffer\n  `{type:\"flush\"}`                   — synthesize what's buffered now\n  `{type:\"cancel\"}`                  — drop pending segments + clear buffer\n\nServer → client:\n  Binary frames — int16 LE PCM @ 24 kHz mono\n  Text frames   — `{type:\"segment_start\", id, text}`,\n                  `{type:\"segment_end\",   id}`,\n                  `{type:\"error\",         message}`",
+        "responses": {
+          "101": {
+            "description": "Switching Protocols"
+          },
+          "426": {
+            "description": "Upgrade Required"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": [ ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HttpValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "KokoroGender": {
+        "enum": [
+          "Both",
+          "Female",
+          "Male"
+        ]
+      },
+      "KokoroLanguage": {
+        "enum": [
+          "AmericanEnglish",
+          "BritishEnglish",
+          "Spanish",
+          "French",
+          "Hindi",
+          "Italian",
+          "Japanese",
+          "BrazilianPortuguese",
+          "MandarinChinese"
+        ]
+      },
+      "OptionsResponse": {
+        "required": [
+          "defaultVoice",
+          "speed",
+          "maxTextLength",
+          "voices",
+          "languages",
+          "genders"
+        ],
+        "type": "object",
+        "properties": {
+          "defaultVoice": {
+            "type": "string"
+          },
+          "speed": {
+            "$ref": "#/components/schemas/SpeedRange"
+          },
+          "maxTextLength": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "voices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VoiceInfo"
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KokoroLanguage"
+            }
+          },
+          "genders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KokoroGender"
+            }
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "SpeedRange": {
+        "required": [
+          "min",
+          "max",
+          "default"
+        ],
+        "type": "object",
+        "properties": {
+          "min": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "float"
+          },
+          "max": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "float"
+          },
+          "default": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "float"
+          }
+        }
+      },
+      "SynthesizeRequest": {
+        "required": [
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "voice": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "speed": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "float"
+          }
+        }
+      },
+      "VoiceInfo": {
+        "required": [
+          "id",
+          "name",
+          "language",
+          "gender"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "language": {
+            "$ref": "#/components/schemas/KokoroLanguage"
+          },
+          "gender": {
+            "$ref": "#/components/schemas/KokoroGender"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "description": "API key. Send in the X-API-Key header.",
+        "name": "X-API-Key",
+        "in": "header"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Meta"
+    },
+    {
+      "name": "Synthesis"
+    },
+    {
+      "name": "Stream"
+    }
+  ]
+}

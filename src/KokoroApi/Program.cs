@@ -12,6 +12,13 @@ using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 
+// The build-time OpenAPI emitter (Microsoft.Extensions.ApiDescription.Server's GetDocument.Insider)
+// loads this assembly to walk the document provider but never serves a request — so skip startup
+// config that requires real infrastructure (here: loading the TTS model), letting `dotnet build`
+// emit the spec without the Kokoro runtime present.
+var isOpenApiBuild = Environment.GetCommandLineArgs()
+    .Any(a => a.Contains("getdocument", StringComparison.OrdinalIgnoreCase));
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<KokoroOptions>(builder.Configuration.GetSection("Kokoro"));
@@ -19,7 +26,9 @@ builder.Services.Configure<ApiKeyAuthOptions>(builder.Configuration.GetSection("
 
 builder.Services.AddSingleton<KokoroSynthesizer>();
 builder.Services.AddSingleton<IKokoroSynthesizer>(sp => sp.GetRequiredService<KokoroSynthesizer>());
-builder.Services.AddHostedService(sp => sp.GetRequiredService<KokoroSynthesizer>());
+// The synthesizer loads the TTS model on start; skip it during build-time OpenAPI emission.
+if (!isOpenApiBuild)
+    builder.Services.AddHostedService(sp => sp.GetRequiredService<KokoroSynthesizer>());
 
 // Liveness (/livez) + readiness (/readyz, reports model-loaded) probes.
 builder.Services.AddAppHealthChecks();
