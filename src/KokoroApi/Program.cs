@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using KokoroApi.Auth;
 using KokoroApi.Endpoints;
 using KokoroApi.Handlers;
@@ -9,8 +11,6 @@ using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 using Scalar.AspNetCore;
-using System.Text.Json.Serialization;
-using System.Threading.RateLimiting;
 
 // The build-time OpenAPI emitter (Microsoft.Extensions.ApiDescription.Server's GetDocument.Insider)
 // loads this assembly to walk the document provider but never serves a request — so skip startup
