@@ -217,6 +217,11 @@ if (allowedOrigins.Length > 0) app.UseCors();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(30) });
+app.UseExceptionHandler();
+// Fills the empty body of a bare 4xx (auth challenges, TypedResults.NotFound) with
+// ProblemDetails, so the spec's promise holds.
+app.UseStatusCodePages();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
