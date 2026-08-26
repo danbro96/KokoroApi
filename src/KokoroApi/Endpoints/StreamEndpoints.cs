@@ -44,6 +44,6 @@ public static class StreamEndpoints
                               `{type:"error",         message}`
             """)
         .Produces(StatusCodes.Status101SwitchingProtocols)
-        .Produces(StatusCodes.Status426UpgradeRequired);
+        .ProducesProblem(StatusCodes.Status426UpgradeRequired);
     }
 }
