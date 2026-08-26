@@ -13,6 +13,7 @@
         ],
         "summary": "Server capabilities and runtime defaults.",
         "description": "Returns the configured default voice, the speed bounds, the max text length the\n`/tts` endpoint accepts, and the catalogue of voices supported by the loaded\nKokoro model. 503 while the model is still downloading on first start.",
+        "operationId": "GetOptions",
         "responses": {
           "200": {
             "description": "OK",
@@ -59,6 +60,7 @@
         ],
         "summary": "Discrete text-to-speech synthesis.",
         "description": "Body: `{ \"text\": \"...\", \"voice\"?: \"<voice-id>\", \"speed\"?: 0.5..2.0 }`.\nReturns `audio/wav` (PCM 24 kHz mono 16-bit). Validation errors come back as\nRFC 7807 ProblemDetails with status 400.",
+        "operationId": "CreateSpeech",
         "requestBody": {
           "content": {
             "application/json": {
@@ -108,6 +110,7 @@
         ],
         "summary": "WebSocket: bidirectional TTS stream.",
         "description": "Open with `wss://host/tts/stream?api_key=<key>` (or send `X-API-Key` on the upgrade).\n\nClient → server (text frames, JSON):\n  `{type:\"config\", voice?, speed?}`  — once, optional\n  `{type:\"text\",   delta}`           — append to per-connection buffer\n  `{type:\"flush\"}`                   — synthesize what's buffered now\n  `{type:\"cancel\"}`                  — drop pending segments + clear buffer\n\nServer → client:\n  Binary frames — int16 LE PCM @ 24 kHz mono\n  Text frames   — `{type:\"segment_start\", id, text}`,\n                  `{type:\"segment_end\",   id}`,\n                  `{type:\"error\",         message}`",
+        "operationId": "StreamSpeech",
         "responses": {
           "101": {
             "description": "Switching Protocols"

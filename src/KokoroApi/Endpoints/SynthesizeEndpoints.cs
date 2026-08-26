@@ -21,5 +21,6 @@ public static class SynthesizeEndpoints
                 """)
             .Accepts<SynthesizeRequest>("application/json")
             .Produces(StatusCodes.Status200OK, contentType: "audio/wav")
-            .ProducesValidationProblem();
+            .ProducesValidationProblem()
+            .WithName("CreateSpeech");
 }

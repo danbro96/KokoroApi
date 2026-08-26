@@ -24,6 +24,7 @@ public static class StreamEndpoints
             var session = new StreamSession(ws, synth, kopts.Value, lf.CreateLogger("KokoroApi.Stream"));
             await session.RunAsync(ct);
         })
+        .WithName("StreamSpeech")
         .WithTags("Stream")
         .WithSummary("WebSocket: bidirectional TTS stream.")
         .WithDescription(

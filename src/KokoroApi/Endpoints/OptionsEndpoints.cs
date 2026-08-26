@@ -16,5 +16,6 @@ public static class OptionsEndpoints
                 Kokoro model. 503 while the model is still downloading on first start.
                 """)
             .Produces<OptionsResponse>(StatusCodes.Status200OK)
-            .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
+            .ProducesProblem(StatusCodes.Status503ServiceUnavailable)
+            .WithName("GetOptions");
 }
