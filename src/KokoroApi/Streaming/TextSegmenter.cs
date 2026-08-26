@@ -4,11 +4,11 @@ namespace KokoroApi.Streaming;
 
 public sealed class TextSegmenter
 {
-    static readonly char[] HardTerminators = ['.', '!', '?', ';', '\n', '—'];
+    private static readonly char[] HardTerminators = ['.', '!', '?', ';', '\n', '—'];
 
-    readonly StringBuilder _buffer = new();
-    readonly int _minSegmentChars;
-    readonly int _maxBufferChars;
+    private readonly StringBuilder _buffer = new();
+    private readonly int _minSegmentChars;
+    private readonly int _maxBufferChars;
 
     public TextSegmenter(int minSegmentChars = 30, int maxBufferChars = 400)
     {
@@ -38,7 +38,7 @@ public sealed class TextSegmenter
 
     public void Reset() => _buffer.Clear();
 
-    List<string> ExtractSegments(bool forceTail)
+    private List<string> ExtractSegments(bool forceTail)
     {
         var result = new List<string>();
         var s = _buffer.ToString();

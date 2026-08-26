@@ -39,12 +39,21 @@ public static class PcmEncoder
         var blockAlign = (short) (Channels * BitsPerSample / 8);
 
         // RIFF header
-        dst[0] = (byte) 'R'; dst[1] = (byte) 'I'; dst[2] = (byte) 'F'; dst[3] = (byte) 'F';
+        dst[0] = (byte) 'R';
+        dst[1] = (byte) 'I';
+        dst[2] = (byte) 'F';
+        dst[3] = (byte) 'F';
         BinaryPrimitives.WriteInt32LittleEndian(dst.Slice(4, 4), 36 + pcmBytes);
-        dst[8] = (byte) 'W'; dst[9] = (byte) 'A'; dst[10] = (byte) 'V'; dst[11] = (byte) 'E';
+        dst[8] = (byte) 'W';
+        dst[9] = (byte) 'A';
+        dst[10] = (byte) 'V';
+        dst[11] = (byte) 'E';
 
         // fmt chunk
-        dst[12] = (byte) 'f'; dst[13] = (byte) 'm'; dst[14] = (byte) 't'; dst[15] = (byte) ' ';
+        dst[12] = (byte) 'f';
+        dst[13] = (byte) 'm';
+        dst[14] = (byte) 't';
+        dst[15] = (byte) ' ';
         BinaryPrimitives.WriteInt32LittleEndian(dst.Slice(16, 4), 16);
         BinaryPrimitives.WriteInt16LittleEndian(dst.Slice(20, 2), 1); // PCM
         BinaryPrimitives.WriteInt16LittleEndian(dst.Slice(22, 2), (short) Channels);
@@ -54,7 +63,10 @@ public static class PcmEncoder
         BinaryPrimitives.WriteInt16LittleEndian(dst.Slice(34, 2), (short) BitsPerSample);
 
         // data chunk
-        dst[36] = (byte) 'd'; dst[37] = (byte) 'a'; dst[38] = (byte) 't'; dst[39] = (byte) 'a';
+        dst[36] = (byte) 'd';
+        dst[37] = (byte) 'a';
+        dst[38] = (byte) 't';
+        dst[39] = (byte) 'a';
         BinaryPrimitives.WriteInt32LittleEndian(dst.Slice(40, 4), pcmBytes);
     }
 }
