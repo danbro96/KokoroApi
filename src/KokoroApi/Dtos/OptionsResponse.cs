@@ -1,6 +1,6 @@
 using KokoroSharp.Core;
 
-namespace KokoroApi.Models;
+namespace KokoroApi.Dtos;
 
 public sealed class OptionsResponse
 {

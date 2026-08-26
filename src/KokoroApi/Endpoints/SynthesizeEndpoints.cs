@@ -1,10 +1,10 @@
 using KokoroApi.Handlers;
-using KokoroApi.Models;
+using KokoroApi.Dtos;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KokoroApi.Endpoints;
 
-public static class SynthesizeEndpoint
+public static class SynthesizeEndpoints
 {
     public static IEndpointConventionBuilder MapSynthesize(this IEndpointRouteBuilder app) =>
         app.MapPost("/tts", (

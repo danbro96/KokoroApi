@@ -1,4 +1,4 @@
-using KokoroApi.Models;
+using KokoroApi.Dtos;
 
 namespace KokoroApi.Services;
 

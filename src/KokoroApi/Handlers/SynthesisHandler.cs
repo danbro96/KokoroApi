@@ -1,4 +1,4 @@
-using KokoroApi.Models;
+using KokoroApi.Dtos;
 using KokoroApi.Services;
 using KokoroSharp.Core;
 using Microsoft.AspNetCore.Http.HttpResults;

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Options;
 
 namespace KokoroApi.Endpoints;
 
-public static class StreamEndpoint
+public static class StreamEndpoints
 {
     public static IEndpointConventionBuilder MapStream(this IEndpointRouteBuilder app)
     {

@@ -1,4 +1,4 @@
-namespace KokoroApi.Models;
+namespace KokoroApi.Dtos;
 
 public sealed class SpeedRange
 {

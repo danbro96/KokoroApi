@@ -1,9 +1,9 @@
 using KokoroApi.Handlers;
-using KokoroApi.Models;
+using KokoroApi.Dtos;
 
 namespace KokoroApi.Endpoints;
 
-public static class OptionsEndpoint
+public static class OptionsEndpoints
 {
     public static IEndpointConventionBuilder MapOptionsEndpoint(this IEndpointRouteBuilder app) =>
         app.MapGet("/options", (SynthesisHandler h, CancellationToken ct) => h.GetOptionsAsync(ct))

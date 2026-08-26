@@ -1,5 +1,5 @@
 using System.Diagnostics;
-using KokoroApi.Models;
+using KokoroApi.Dtos;
 using KokoroApi.Streaming;
 using KokoroSharp;
 using KokoroSharp.Core;
