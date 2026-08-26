@@ -8,7 +8,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <RootNamespace>KokoroApi.IntegrationTests</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
