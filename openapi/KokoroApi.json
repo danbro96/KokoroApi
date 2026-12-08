@@ -1,5 +1,5 @@
 {
-  "openapi": "3.1.1",
+  "openapi": "3.2.0",
   "info": {
     "title": "KokoroApi",
     "description": "Self-hosted streaming text-to-speech API powered by Kokoro 82M (KokoroSharp). REST endpoints for discrete synthesis and a WebSocket stream at `/tts/stream`. Authenticate by sending your key in the `X-API-Key` header.",
@@ -72,6 +72,9 @@
           "required": true
         },
         "responses": {
+          "200": {
+            "description": "OK"
+          },
           "400": {
             "description": "Bad Request",
             "content": {
@@ -81,9 +84,6 @@
                 }
               }
             }
-          },
-          "200": {
-            "description": "OK"
           },
           "500": {
             "description": "Internal server error",
@@ -394,10 +394,10 @@
       "name": "Meta"
     },
     {
-      "name": "Synthesis"
+      "name": "Stream"
     },
     {
-      "name": "Stream"
+      "name": "Synthesis"
     }
   ]
 }

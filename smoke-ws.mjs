@@ -13,7 +13,7 @@ let firstAudioAt = null;
 ws.on('open', () => {
   console.log('open');
   ws.send(JSON.stringify({ type: 'config', voice: 'af_heart', speed: 1.0 }));
-  ws.send(JSON.stringify({ type: 'text', delta: 'Hello from Kokoro running inside dotnet 10.' }));
+  ws.send(JSON.stringify({ type: 'text', delta: 'Hello from Kokoro running inside dotnet 11.' }));
   ws.send(JSON.stringify({ type: 'flush' }));
 });
 

@@ -106,8 +106,8 @@ builder.Services.AddOpenApi("v1", options =>
 
 // Every error response carries the same shape, so a generated client types its error once instead of
 // falling back to `void`.
-static Dictionary<string, OpenApiMediaType> ProblemContent(OpenApiDocument document) =>
-    new() { ["application/problem+json"] = new() { Schema = new OpenApiSchemaReference("ProblemDetails", document) } };
+static Dictionary<string, IOpenApiMediaType> ProblemContent(OpenApiDocument document) =>
+    new() { ["application/problem+json"] = new OpenApiMediaType { Schema = new OpenApiSchemaReference("ProblemDetails", document) } };
 
 static void AddProblem(OpenApiOperation operation, OpenApiDocument document, int status, string description)
 {

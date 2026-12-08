@@ -1,6 +1,6 @@
 # KokoroApi
 
-Small internal text-to-speech web API around the Kokoro 82M TTS model, built on .NET 10 and [KokoroSharp](https://github.com/Lyrcaxis/KokoroSharp).
+Small internal text-to-speech web API around the Kokoro 82M TTS model, built on .NET 11 and [KokoroSharp](https://github.com/Lyrcaxis/KokoroSharp).
 
 Three endpoints:
 - `GET /options` — what the server accepts: voice list (id, friendly name, language, gender), speed bounds, max text length.
@@ -112,4 +112,4 @@ Notes for TrueNAS Scale (Linux app):
 - This project: pick one (default unspecified).
 - KokoroSharp: MIT.
 - Kokoro-82M model + voices: Apache 2.0.
-- eSpeak NG (bundled by KokoroSharp): GPLv3.
+- MisakiSharp (KokoroSharp's phonemizer): Apache 2.0.
